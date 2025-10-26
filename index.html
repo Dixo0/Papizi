@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papizi - Dota 2 Marketplace & Community</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="papich-avatar">
+                <div class="papich-face">
+                    <img src="images/papiziprelouder.png" alt="Папич" class="papich-photo">
+                </div>
+                <div class="papich-hat">🎮</div>
+            </div>
+
+            <div class="loading-text">
+                <span class="papich-speaking">Папич грузит...</span>
+                <span class="typing-cursor">|</span>
+            </div>
+
+            <div class="hp-container">
+                <div class="hp-label">HP Папича:</div>
+                <div class="hp-bar">
+                    <div class="hp-fill" id="hpFill"></div>
+                    <div class="hp-text" id="hpText">100/100</div>
+                </div>
+            </div>
+>
+            <div class="dota-stats">
+                <div class="stat-item">
+                    <span class="stat-icon">🛒</span>
+                    <span class="stat-value" id="skinStat">0 скинов</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">👥</span>
+                    <span class="stat-value" id="playerStat">0 игроков</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">😂</span>
+                    <span class="stat-value" id="memeStat">0 мемов</span>
+                </div>
+            </div>
+
+            <div class="papich-quotes">
+                <div class="quote" id="currentQuote">"Расслабься, всё будет пучком!"</div>
+            </div>
+        </div>
+    </div>
+
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#" class="logo" id="homeLogo">
+                <span class="logo-text">PAPIZI</span>
+                <span class="logo-sub">DOTA 2</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#shop" class="nav-link">
+                    <i class="icon-shop"></i>
+                    Магазин
+                </a>
+                <a href="#stack" class="nav-link">
+                    <i class="icon-stack"></i>
+                    Подбор тимы
+                </a>
+                <a href="#guides" class="nav-link">
+                    <i class="icon-guides"></i>
+                    Гайды
+                </a>
+                <a href="#memes" class="nav-link">
+                    <i class="icon-memes"></i>
+                    Мемы
+                </a>
+            </div>
+
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="Поиск скинов, героев..." id="searchInput">
+                    <button class="search-btn" id="searchBtn">🔍</button>
+                </div>
+                <div class="user-actions">
+                    <button class="btn-login">Войти</button>
+                    <button class="btn-register">Регистрация</button>
+                </div>
+                <div class="cart-icon" id="cartIcon">
+                    🛒 <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+
+            <div class="burger" id="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="hero-background">
+            <div class="particles" id="particles"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="typewriter">Papizi</h1>
+                <p class="hero-subtitle">Магазин скинов • Подбор тиммейтов • Гайды • Сообщество</p>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number" data-count="50">0</div>
+                        <div class="stat-label">скинов в магазине</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" data-count="129">0</div>
+                        <div class="stat-label">игроков онлайн</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" data-count="10">0</div>
+                        <div class="stat-label">гайдов</div>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#shop" class="cta-button primary">
+                        <i class="icon-shop"></i>
+                        В магазин
+                    </a>
+                    <a href="#stack" class="cta-button secondary">
+                        <i class="icon-stack"></i>
+                        Найти тиммейтов
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured">
+        <div class="container">
+            <h2>🔥 Горячие скины недели</h2>
+            <div class="skins-carousel" id="featuredSkins"></div>
+        </div>
+    </section>
+
+    <section class="shop" id="shop">
+        <div class="container">
+            <div class="section-header">
+                <h2>Магазин скинов</h2>
+                <p>Лучшие скины для твоей коллекции</p>
+            </div>
+
+            <div class="shop-filters">
+                <div class="filter-group">
+                    <label>Герой:</label>
+                    <select id="heroFilter">
+                        <option value="">Все герои</option>
+                        <option value="dragon_knight">Dragon Knight</option>
+                        <option value="juggernaut">Juggernaut</option>
+                        <option value="invoker">Invoker</option>
+                        <option value="pudge">Pudge</option>
+                        <option value="shadow_fiend">Shadow Fiend</option>
+                        <option value="anti_mage">Anti-Mage</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Редкость:</label>
+                    <select id="rarityFilter">
+                        <option value="">Любая</option>
+                        <option value="common">Common</option>
+                        <option value="uncommon">Uncommon</option>
+                        <option value="rare">Rare</option>
+                        <option value="mythical">Mythical</option>
+                        <option value="legendary">Legendary</option>
+                        <option value="immortal">Immortal</option>
+                        <option value="arcana">Arcana</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Цена:</label>
+                    <select id="priceFilter">
+                        <option value="">Любая</option>
+                        <option value="0-5000">до 5000 тенге</option>
+                        <option value="5000-18000">5000-18000 тенге</option>
+                        <option value="18000+">от 18000 тенге</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="skins-grid" id="skinsGrid"></div>
+
+            <div class="load-more">
+                <button class="cta-button" id="loadMore">Показать еще</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="stack" id="stack">
+        <div class="container">
+            <div class="section-header">
+                <h2>👥 Подбор тиммейтов</h2>
+                <p>Найди адекватных игроков для побед</p>
+            </div>
+
+            <div class="stack-container">
+                <div class="stack-form">
+                    <h3>Найти тиммейтов</h3>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Твой MMR:</label>
+                            <input type="number" placeholder="Например: 4000" id="mmrInput" min="0" max="10000">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Регион:</label>
+                            <select id="regionSelect">
+                                <option value="">Любой регион</option>
+                                <option value="ru">Россия</option>
+                                <option value="eu">Европа</option>
+                                <option value="sea">SE Asia</option>
+                                <option value="us">USA</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Ищешь роль:</label>
+                            <select id="roleSelect">
+                                <option value="">Любая роль</option>
+                                <option value="carry">Керри</option>
+                                <option value="mid">Мид</option>
+                                <option value="offlane">Оффлейн</option>
+                                <option value="support">Саппорт</option>
+                                <option value="hard_support">Хард саппорт</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Играем для:</label>
+                            <select id="playForSelect">
+                                <option value="">Любая цель</option>
+                                <option value="fun">Фана</option>
+                                <option value="training">Тренировки</option>
+                                <option value="mmr">Подъема MMR</option>
+                                <option value="tournament">Турниров</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="cta-button large" id="findStackBtn">
+                        <i class="icon-search"></i>
+                        Найти тиммейтов
+                    </button>
+                </div>
+
+                <div class="stack-results" id="stackResults">
+                    <h3>Найденные игроки <span id="resultsCount">(0)</span></h3>
+                    <div class="players-list" id="playersList">
+                        <div class="no-results">
+                            <p>👆 Заполните форму чтобы найти тиммейтов</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="guides" id="guides">
+        <div class="container">
+            <div class="section-header">
+                <h2>Гайды и билды</h2>
+                <p>Стань лучше с нашими гайдами</p>
+            </div>
+
+            <div class="guides-grid">
+                <div class="guide-category">
+                    <h3>Актуальная мета</h3>
+                    <div class="guide-list" id="metaGuides"></div>
+                </div>
+
+                <div class="guide-category">
+                    <h3>Популярные герои</h3>
+                    <div class="guide-list" id="heroGuides"></div>
+                </div>
+
+                <div class="guide-category">
+                    <h3>Тактики и стратегии</h3>
+                    <div class="guide-list" id="strategyGuides"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="memes" id="memes">
+        <div class="container">
+            <div class="section-header">
+                <h2>Мемы от сообщества</h2>
+                <p>Смешное и интересное от пацанов</p>
+            </div>
+
+            <div class="memes-actions">
+                <button class="cta-button" id="addMemeBtn">
+                    <i class="icon-add"></i>
+                    Добавить мем
+                </button>
+                <div class="meme-filters">
+                    <button class="filter-btn active">Все</button>
+                    <button class="filter-btn">Горячие</button>
+                    <button class="filter-btn">Новые</button>
+                </div>
+            </div>
+
+            <div class="memes-grid" id="memesGrid"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Papizi</h3>
+                    <p>Сообщество для настоящих ценителей Dota 2</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Разделы</h4>
+                    <a href="#shop">Магазин</a>
+                    <a href="#stack">Подбор тимы</a>
+                    <a href="#guides">Гайды</a>
+                    <a href="#memes">Мемы</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Помощь</h4>
+                    <a href="#support">Поддержка</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Правила</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Papizi. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+    <div id="notificationsContainer" class="notifications-container"></div>
+
+    <button class="feedback-btn" id="feedbackBtn">
+        💬 Обратная связь
+    </button>
+
+    <div class="modal" id="feedbackModal">
+        <div class="modal-content">
+            <h3>💬 Обратная связь</h3>
+            <form id="feedbackForm">
+                <input type="text" placeholder="Ваше имя" id="feedbackName" required>
+                <input type="email" placeholder="Email" id="feedbackEmail" required>
+                <select id="feedbackType" required>
+                    <option value="">Выберите тип обращения</option>
+                    <option value="bug">Сообщить об ошибке</option>
+                    <option value="suggestion">Предложение по улучшению</option>
+                    <option value="question">Вопрос</option>
+                    <option value="other">Другое</option>
+                </select>
+                <textarea placeholder="Опишите вашу проблему или предложение..." id="feedbackMessage" required></textarea>
+                <button type="submit" class="cta-button">Отправить</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Корзина</h3>
+            <button class="close-cart" id="closeCart">×</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-total">
+            <span>Итого: <span id="cartTotal">0 тенге</span></span>
+            <button class="cta-button" id="checkoutBtn">Оформить заказ</button>
+        </div>
+    </div>
+
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <h3>🔐 Вход / Регистрация</h3>
+            <form id="authForm">
+                <input type="email" placeholder="Email" id="authEmail">
+                <input type="password" placeholder="Пароль" id="authPassword">
+                <button type="submit" class="cta-button">Войти</button>
+                <p>Нет аккаунта? <a href="#" class="auth-switch">Зарегистрироваться</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="supportModal">
+        <div class="modal-content">
+            <h3>📞 Служба поддержки</h3>
+            <form id="supportForm">
+                <input type="text" placeholder="Ваше имя" id="supportName">
+                <input type="email" placeholder="Email" id="supportEmail">
+                <textarea placeholder="Опишите вашу проблему" id="supportMessage"></textarea>
+                <button type="submit" class="cta-button">Отправить</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="addMemeModal">
+        <div class="modal-content">
+            <h3>Добавить мем</h3>
+            <form id="memeForm">
+                <input type="file" accept="image/*" id="memeImage">
+                <input type="text" placeholder="Описание мема" id="memeDescription">
+                <button type="submit" class="cta-button">Опубликовать</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
